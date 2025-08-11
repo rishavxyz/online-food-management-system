@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option go_package = "pkg/common/proto";
+
+package receipts;
+
+service ReceiptService {
+  rpc GenerateReceipt(GenerateReceiptRequest) returns (GenerateReceiptResponse);
+}
+
+message GenerateReceiptRequest { string orderId = 1; }
+
+message GenerateReceiptResponse {
+  bool ok = 1;
+  string message = 2;
+}
